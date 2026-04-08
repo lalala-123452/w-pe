@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Layanan Pengaduan - BPS Luwu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+margin:0;
+font-family:'Lato',sans-serif;
+background:#fffaf6;
+}
+
+/* HEADER */
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:10px 20px;
+background:white;
+border-bottom:1px solid #ddd;
+}
+
+.logo-wrap{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.logo-wrap img{
+height:35px;
+}
+
+.logo-text .title{
+font-size:12px;
+font-weight:700;
+font-family: Arial;
+font-weight: bold;
+font-style: italic;
+color: #019ae8;
+}
+
+.logo-text .subtitle{
+font-size:12px;
+font-weight:700;
+font-family: Arial;
+font-weight: bold;
+font-style: italic;
+color: #019ae8;
+}
+
+.nav a{
+margin-left:20px;
+text-decoration:none;
+color:#1f5a96;
+font-weight:600;
+padding:6px 10px;
+border-radius:4px;
+}
+
+.nav a.active{
+background:#1f5a96;
+color:white;
+}
+
+
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0d3c78,#133f7c);color:white;text-align:center;padding:120px 20px;}
+.hero h1{font-size:32px;color:#f4a62a;}
+.hero p{max-width:600px;margin:10px auto 25px;}
+
+.hero{
+background:linear-gradient(135deg,#0d3c78,#133f7c);
+color:white;
+text-align:center;
+padding:170px 20px;
+position:relative;
+overflow:hidden;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+top:0;
+right:0;
+width:350px;
+height:350px;
+background:radial-gradient(circle, rgba(255,255,255,0.15) 2px, transparent 2px);
+background-size:20px 20px;
+opacity:0.3;
+}
+
+.hero::after{
+content:"";
+position:absolute;
+bottom:-80px;
+left:0;
+width:100%;
+height:180px;
+background:radial-gradient(circle at 50% 0%, #0d3c78 40%, transparent 70%);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+max-width:700px;
+margin:auto;
+}
+
+.hero h1{
+font-size:30px;
+color:#f4a62a;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:14px;
+Line-height:1.5;
+margin-bottom:25px;
+}
+
+
+/* SECTION 1 */
+.info-section{
+background:#fffaf6;
+padding:30px 20px 1px;
+}
+
+.container-info{
+max-width:900px;
+Margin:1px auto;
+border:2px solid #e69138;
+border-radius:17px;
+padding:25px;
+background:transparent;
+}
+
+.container-info h1{
+margin:0 0 10px;
+font-size:18px;
+color:#0b5394;
+}
+
+.container-info ul{
+margin:0;
+padding-left:18px;
+color:#4b5563;
+line-height:1.6;
+font-size:15px;
+}
+
+/* FORM */
+.form-section{
+margin-top:10px;
+}
+
+.form-box{
+max-width:auto;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 6px 20px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.form-box h2{
+color:#1f5a96;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="topbar">
+  <div class="logo-wrap">
+    <img src="logob.png">
+    <div class="logo-text">
+      <div class="title">BADAN PUSAT STATISTIK</div>
+      <div class="subtitle">KABUPATEN LUWU</div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <a href="index.html">Beranda</a>
+    <a href="layanan.html" class="active">Layanan</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Isi Formulir Pengaduan</h1>
+  <p>Isi formulir di bawah ini dengan lengkap dan jelas. Semua laporan akan ditangani secara profesional
+  </p>
+</section>
+
+<!-- SECTION 1 -->
+<section class="info-section">
+  <div class="container-info">
+    <h1>
+      <i class="fa-solid fa-circle-exclamation"></i> Informasi yang Perlu Diperhatikan
+    </h1>
+
+    <ul>
+      <li>Semua field yang bertanda * wajib diisi</li>
+      <li>Pastikan data yang Anda masukkan akurat dan dapat dipertanggungjawabkan</li>
+      <li>Laporan akan mendapat nomor tiket untuk mengecek status melalui kontak WhatsApp kami (0851-1733-7317)</li>
+      <li>Privasi dan kerahasiaan identitas Anda terjamin</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="form-section">
+    <iframe 
+      src="form.html" 
+      width="100%" 
+      height="1290px" 
+      style="border:none;">
+    </iframe>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#fffaf6; padding:20px; font-family:Arial,sans-serif; text-align:center; border-top:4px solid #ffb347;">
+  <div style="max-width:1000px; margin:auto; font-size:14px; color:#555;">
+    © 2025 Portal Layanan Pengaduan Online - BPS Kabupaten Luwu<br>
+    Tim Pembangunan Zona Integritas
+  </div>
+</footer>
+
+</body>
+</html>

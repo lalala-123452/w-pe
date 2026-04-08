@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Layanan Pengaduan - BPS Luwu</title>
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!-- ICON -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{margin:0;font-family:'Lato',sans-serif;background:#fff;}
+
+/* HEADER */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;background:white;border-bottom:1px solid #ddd;}
+.logo-wrap{display:flex;align-items:center;gap:12px;}
+.logo-wrap img{height:35px;}
+.logo-text .title{font-family:Arial;font-weight:bold;font-style:italic;font-size:12px;font-weight:700;color: #019ae8;}
+.logo-text .subtitle{font-family:Arial;font-weight:bold;font-style:italic;font-size:12px;font-weight:700;color: #019ae8;}
+
+
+/* NAV MENU */
+.nav{
+margin-left:auto;
+display:flex;
+align-items:center;
+}
+
+.nav a{
+text-decoration:none;
+color:#333;
+font-weight:600;
+margin-left:15px;
+padding:8px 16px;
+border-radius:4px;
+transition:0.3s;
+}
+
+.nav a:hover{
+background:#f0f0f0;
+}
+
+.nav a.active{
+background:#1f5a96;
+color:white;
+}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0d3c78,#133f7c);color:white;text-align:center;padding:120px 20px;}
+.hero-logo{width:120px;margin-bottom:20px;}
+.hero h1{font-size:32px;color:#f4a62a;}
+.hero p{max-width:600px;margin:10px auto 25px;}
+.hero-btn{background:#f4a62a;padding:12px 30px;border-radius:25px;color:white;text-decoration:none;}
+
+.hero{
+background:linear-gradient(135deg,#0d3c78,#133f7c);
+color:white;
+text-align:center;
+padding:200px 20px;
+position:relative;
+overflow:hidden;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+top:0;
+right:0;
+width:350px;
+height:350px;
+background:radial-gradient(circle, rgba(255,255,255,0.15) 2px, transparent 2px);
+background-size:20px 20px;
+opacity:0.3;
+}
+
+.hero::after{
+content:"";
+position:absolute;
+bottom:-80px;
+left:0;
+width:100%;
+height:180px;
+background:radial-gradient(circle at 50% 0%, #0d3c78 40%, transparent 70%);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+max-width:700px;
+margin:auto;
+}
+
+.hero-logo{
+width:100px;
+margin-bottom:10px;
+}
+
+.hero h1{
+font-size:30px;
+color:#f4a62a;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:14px;
+Line-height:1.5;
+margin-bottom:25px;
+}
+
+.hero-btn{
+display:inline-block;
+background:#f4a62a;
+padding:10px 25px;
+border-radius:25px;
+color:white;
+text-decoration:none;
+font-weight:600;
+transition:0.3s;
+}
+
+.hero-btn:hover{
+background:#ffb84d;
+transform:scale(1.05);
+}
+
+/* SECTION JUDUL */
+.section-title{font-family:'Lato',sans-serif;font-size:25px;color:#b35c00;margin-bottom:15px;text-align:center;}
+
+/* SECTION 2 */
+.tentang-layanan{background:#fffaf6;padding:20px 20px;text-align:center;}
+.deskripsi{max-width:800px;margin:0 auto 40px;color:#444;letter-spacing: 1.0px;}
+.card-grid{font-family:'Lato',sans-serif;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:25px;max-width:1100px;margin:auto;}
+.card{background:white;padding:25px;border-radius:20px;box-shadow:0 6px 15px rgba(0,0,0,0.08);}
+.icon i{font-size:35px;color:#1f5a96;}
+
+/* SECTION 3 */
+.service-section{font-family:'Lato',sans-serif;background:#fffaf6;padding:20px 20px;text-align:center;}
+.service-row{max-width:1100px;margin:auto;display:flex;gap:25px;justify-content:center;flex-wrap:wrap;}
+.flip-card{width:280px;height:330px;perspective:1000px;}
+.flip-inner{position:relative;width:100%;height:100%;}
+.flip-front,.flip-back{width:100%;height:100%;border-radius:24px;hidden;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,0.12);}
+.flip-front{background:white;display:flex;align-items:center;justify-content:center;text-align:center;}
+
+.abstract-circle{position:absolute;width:220px;height:220px;background:radial-gradient(circle,rgba(255,170,80,0.35),transparent 70%);border-radius:50%;}
+.front-content{position:relative;padding:30px 20px;}
+.front-icon{font-size:35px;color:#1f5a96;margin-bottom:12px;}
+.front-title{font-size:20px;font-weight:700;color:#1f5a96;}
+.front-sub{font-size:13px;color:#888;margin-top:6px;}
+.divider{width:40px;height:3px;background:#f59e0b;margin:14px auto 0;border-radius:3px;}
+
+/* SECTION 4 */
+.timeline-section{background:#fffaf6;padding:20px 20px;text-align:center;}
+.timeline{display:flex;justify-content:space-between;max-width:1000px;margin:auto;position:relative;}
+.timeline::before{content:"";position:absolute;top:45px;left:0;right:0;height:3px;background:#ddd;}
+.step{width:22%;}
+.circle{width:70px;height:70px;border-radius:50%;background:#e5e7eb;display:flex;align-items:center;justify-content:center;margin:auto;transition:0.3s;}
+.step:hover .circle{background:#f4a62a;color:white;transform:scale(1.2);}
+
+/* SECTION CEK */
+.cek-section{
+background:#fffaf6;
+padding:10px 20px 40px;
+}
+
+.container-cek{
+max-width:auto;
+margin:auto;
+background:linear-gradient(135deg,#fff7ed,#fef3c7);
+border-radius:17px;
+box-shadow:0 6px 18px rgba(0,0,0,0.08);
+padding:30px 25px;
+text-align:center;
+}
+
+.cek-icon{
+font-size:42px;
+color:#f59e0b;
+margin-bottom:10px;
+}
+
+.container-cek h2{
+margin:0;
+color:#e69138;
+}
+
+.container-cek p{
+margin:12px auto 0;
+max-width:520px;
+font-size:15px;
+color:#4b5563;
+line-height:1.6;
+}
+
+.btn-cek{
+display:inline-block;
+margin-top:20px;
+background:#e69138;
+color:#fff;
+padding:12px 28px;
+border-radius:999px;
+text-decoration:none;
+font-weight:bold;
+box-shadow:0 4px 10px rgba(0,0,0,0.15);
+transition:0.3s;
+}
+
+.btn-cek:hover{
+transform:translateY(-2px);
+background:#0b5394;
+}
+
+/* FOOTER */
+.footer{background:#fffaf6;padding:25px;text-align:center;border-top:4px solid #f4a62a;color:#555;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+.hero{padding:80px 15px;}
+.timeline{flex-direction:column;gap:30px;}
+.timeline::before{display:none;}
+.step{width:100%;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="topbar">
+  <div class="logo-wrap">
+    <img src="logob.png">
+    <div class="logo-text">
+      <div class="title">BADAN PUSAT STATISTIK</div>
+      <div class="subtitle">KABUPATEN LUWU</div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <a href="index.html" class="active">Beranda</a>
+    <a href="layanan.html">Layanan</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <img src="logob.png" class="hero-logo">
+  <h1>LAYANAN PENGADUAN ONLINE</h1>
+  <p>Sarana penyampaian pengaduan masyarakat, pelaporan gratifikasi, dan whistleblowing secara aman, mudah, dan transparan</p>
+  <a href="layanan.html" class="hero-btn">SAMPAIKAN LAPORKAN</a>
+</section>
+
+<!-- SECTION 2 -->
+<section class="tentang-layanan">
+<h2 class="section-title">Mengapa Menggunakan Layanan Pengaduan Ini?</h2>
+<p class="deskripsi">Layanan ini memudahkan Anda menyampaikan laporan secara aman dan transparan, sekaligus mendukung integritas serta peningkatan kualitas pelayanan di BPS Kabupaten Luwu</p>
+<div class="card-grid">
+<div class="card"><div class="icon"><i class="fa-solid fa-user-shield"></i></div><h3>Kerahasiaan Pelapor</h3>
+ <p>Identitas dan informasi pelapor dijaga kerahasiaannya sehingga Anda dapat menyampaikan laporan secara aman</p>
+</div>
+<div class="card"><div class="icon"><i class="fa-solid fa-scale-balanced"></i></div><h3>Tindak Lanjut</h3>
+  <p>Setiap laporan yang disampaikan akan diproses sesuai mekanisme yang berlaku untuk memastikan penanganan yang objektif dan bertanggung jawab</p>
+ </div> 
+<div class="card"><div class="icon"><i class="fa-solid fa-chart-line"></i></div><h3>Transparan</h3>
+<p>Penanganan laporan dilakukan secara terbuka sehingga pelapor dapat memahami tahapan penyelesaian yang sedang berlangsung</p>
+</div>
+<div class="card"><div class="icon"><i class="fa-solid fa-award"></i></div><h3>Perbaikan</h3>
+<p>Setiap laporan menjadi bahan evaluasi untuk perbaikan dalam pelayanan dan tata kelola organisasi</p>
+</div>
+</section>
+
+<!-- SECTION 3 -->
+<section class="service-section">
+<h2 class="section-title">Jenis Layanan Pengaduan</h2>
+<div class="service-row">
+<div class="flip-card">
+<div class="flip-inner">
+<div class="flip-front">
+<div class="abstract-circle"></div>
+<div class="front-content">
+<div class="front-icon"><i class="fa-solid fa-bullhorn"></i></div>
+<div class="front-title">Pengaduan Masyarakat</div>
+<div class="front-sub">Layanan pelaporan publik</div>
+<div class="divider"></div>
+  <p>Sarana penyampaian keluhan serta pengaduan terkait pelayanan publik</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flip-card">
+<div class="flip-inner">
+<div class="flip-front">
+<div class="abstract-circle"></div>
+<div class="front-content">
+<div class="front-icon"><i class="fa-solid fa-user-secret"></i></div>
+<div class="front-title">Whistleblowing System</div>
+<div class="front-sub">Pelaporan internal organisasi</div>
+<div class="divider"></div>
+<p> Layanan pelaporan dugaan penyalahgunaan wewenang, KKN, serta pelanggaran disiplin</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flip-card">
+<div class="flip-inner">
+<div class="flip-front">
+<div class="abstract-circle"></div>
+<div class="front-content">
+<div class="front-icon"><i class="fa-solid fa-gift"></i></div>
+<div class="front-title">Pelaporan Gratifikasi</div>
+<div class="front-sub">Pengendalian konflik kepentingan</div>
+<div class="divider"></div>
+  <p>Penyampaian informasi penerimaan hadiah atau fasilitas yang berhubungan dengan jabatan</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SECTION 4 -->
+<section class="timeline-section">
+<h2 class="section-title">Alur Pengaduan</h2>
+<div class="timeline">
+<div class="step"><div class="circle"><i class="fa-solid fa-pen"></i></div>
+<h4>Tulis Laporan</h4>
+  <p>Sampaikan laporan melalui formulir pengaduan online</p>
+</div>
+<div class="step"><div class="circle"><i class="fa-solid fa-search"></i></div>
+<h4>Verifikasi</h4>
+  <p>Laporan diverifikasi untuk memastikan kelengkapan data</p></div>
+<div class="step"><div class="circle"><i class="fa-solid fa-share"></i></div>
+<h4>Tindak Lanjut</h4>
+  <p>Laporan diteruskan kepada unit pengendalian untuk ditangani</p></div>
+<div class="step"><div class="circle"><i class="fa-solid fa-check"></i></div>
+<h4>Penyelesaian</h4>
+  <p>Hasil penanganan disampaikan hingga laporan selesai</p></div>
+</div>
+</section>
+
+<!-- SECTION CEK -->
+<section class="cek-section">
+  <div class="container-cek">
+    <div class="cek-icon">
+      <i class="fa-solid fa-gift"></i>
+    </div>
+    <h2>Masih Ragu dengan Pemberian yang Anda Terima?</h2>
+    <p>
+      Jika Anda menerima hadiah, fasilitas, atau bentuk pemberian lain dan ragu 
+      apakah termasuk gratifikasi, gunakan layanan pengecekan berikut untuk memastikan 
+      kepatuhan dengan aturan yang berlaku
+    </p>
+    <a href="cek.html" class="btn-cek" target="_blank">
+      <i class="fa-solid fa-magnifying-glass"></i> Cek Gratifikasi
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+© 2025 Portal Layanan Pengaduan Online - BPS Kabupaten Luwu<br>
+Tim Pembangunan Zona Integritas
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Formulir Pengaduan Online</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+body{
+font-family:Lato, Arial;
+background:#fffaf6;
+padding:40px;
+}
+
+.form-box{
+  max-width:700px;
+  margin:auto;
+  padding: 10px 50px;
+  background:#fffaf6;
+  border-radius:10px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+h2{
+margin-top:25px;
+text-align:center;
+color:#0b5394;;
+}
+label { display:block; margin-top:0px; font-weight:bold; }
+
+h3{
+margin-top:30px;
+color:#0b5394;
+}
+
+input,select,textarea{
+width:100%;
+padding:10px;
+margin-top:5px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+textarea {
+  min-height:100px;
+  resize: vertical;
+}
+
+.submit-wrapper { display:flex; justify-content:center; margin-top:25px; }  
+  
+button{
+background:#fffaf6;
+border:2px solid #1f5a96;
+color:#1f5a96;
+padding:7px 28px;
+font-size:16px;
+border-radius:8px;
+cursor:pointer;
+display:inline-flex;
+align-items:center;
+gap:8px;
+}
+
+button:hover{
+background:#1f5a96;
+color:#fff;
+}
+
+#status{
+text-align:center;
+font-weight:bold;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-box">
+
+<form id="formPengaduan">
+
+<h3><i class="fa-solid fa-id-card"></i> Data Pelapor</h3>
+<label>Nama</label>
+<input type="text" name="nama" placeholder="Masukkan nama lengkap Anda (Boleh dikosongkan untuk anonim)">
+<label>Alamat</label>
+<input type="text" name="alamat" placeholder="Alamat lengkap (Boleh dikosongkan untuk anonim)">
+<label>Email</label>
+<input type="email" name="email" placeholder="contoh@email.com (Boleh dikosongkan untuk anonim)">
+<label>Nomor HP *</label>
+<input type="text" name="nomor HP" placeholder="012345678910" required>
+
+<h3><i class="fa-solid fa-file-lines"></i> Detail Laporan</h3>
+<label>Kategori Laporan *</label>
+<select name="kategori" required>
+<option value="">Pilih</option>
+<option>Pengaduan Masyarakat</option>
+<option>Whistleblowing System</option>
+<option>Pelaporan Gratifikasi</option>
+</select>
+
+<label>Judul Laporan *</label>
+<input type="text" name="judul" placeholder="Ringkasan singkat masalah yang dilaporkan" required>
+<label>Isi Laporan *</label>
+<textarea name="isi" placeholder="Jelaskan secara detail masalah yang Anda laporkan. Sertakan kronologi dan pihak yang terlibat. Gunakan bahasa yang sopan dan objektif" required></textarea>
+<label>Lokasi Kejadian *</label>
+<input type="text" name="lokasi" placeholder="Sebutkan lokasi lengkap tempat kejadian" required>
+<label>Tanggal Kejadian *</label>
+<input type="date" name="tanggalkejadian" required>
+
+<h3><i class="fa-solid fa-paperclip"></i> Lampiran</h3>
+<label>Upload Bukti Pendukung</label>
+<input type="file" id="file" required>
+
+<div class="submit-wrapper">
+<button type="submit"> <i class="fa-solid fa-paper-plane"></i> Kirim</button>
+</div>
+  
+</form>
+
+<p id="status"></p>
+</div>
+
+<script>
+document.getElementById("formPengaduan")
+.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let file = document.getElementById("file").files[0];
+
+let reader = new FileReader();
+
+reader.onload = function(){
+
+let base64 = reader.result.split(",")[1];
+
+let form = new FormData(e.target);
+
+form.append("file", base64);
+form.append("namafile", file.name);
+form.append("tipefile", file.type);
+
+fetch("https://script.google.com/macros/s/AKfycbzatB_NdmXrDdLD-Vtknh7OIJtq_dDghQAHM1St7cNhWHcvSJdqt8Yp6Pg_qaZf-iyx/exec",{
+method:"POST",
+body:form
+})
+.then(res=>res.text())
+.then(tiket=>{
+document.getElementById("status").innerHTML =
+"✅ Laporan berhasil dikirim. Nomor tiket: "+tiket;
+e.target.reset();
+})
+.catch(()=>{
+document.getElementById("status").innerHTML =
+"❌ Gagal mengirim laporan";
+});
+
+};
+
+reader.readAsDataURL(file);
+
+});
+</script>
+
+</body>
+</html>
